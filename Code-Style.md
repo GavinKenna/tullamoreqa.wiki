@@ -1,3 +1,10 @@
+## TL;DR
+| Option        | Decision           
+| ------------- |:-------------:
+| Tabs vs Spaces      | Spaces 
+| Spacing      | 4      
+| Encoding | UTF-8     
+
 ## Introduction
 _This Code Style Wiki is based on the Spring Code Framework CodeStyle_
 
