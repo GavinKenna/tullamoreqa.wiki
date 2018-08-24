@@ -4,6 +4,8 @@
 | Tabs vs Spaces      | Spaces 
 | Spacing      | 4      
 | Encoding | UTF-8     
+| Line Limit | 80
+| Hard Limit? | YES
 
 ## Introduction
 _This Code Style Wiki is based on the Spring Code Framework CodeStyle_
