@@ -32,7 +32,8 @@ Exactly one blank line separates each of the above sections.
 
 Each source file must specify the following license at the very top of the file:
 
-	/*
+```
+	/**
 	 * Copyright 2018 the original author or authors.
         * This program is free software.
         * You should have received a copy of the GNU Affero General Public License along with this program.
@@ -51,7 +52,8 @@ Each source file must specify the following license at the very top of the file:
 
         * You should have received a copy of the GNU Affero General Public License
         * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-        */
+        **/
+```
 
 Always check the date range in the license header. For example, if you've modified a file in 2019 whose header still reads:
 ```   
@@ -68,11 +70,11 @@ The import statements are structured as follow:
 
 * import `com.gkenna.`
 * import all other imports
-* blank line
-* import 'java.net'
-* import 'java.util'
-* import 'javax.'
-* blank line
+* `blank line`
+* import `java.net`
+* import `java.util`
+* import `javax.`
+* `blank line`
 * import static all other imports
 
 **NOTE** - Please do not use 'import package.*'. Explicitly state each class being imported.
@@ -84,6 +86,7 @@ Also, static imports should not be used in production code. They should be used 
 The following governs how the elements of a source file are organized:
 
 1. static fields
+* Including mandatory LOGGER.
 1. normal fields
 1. constructors
 1. (private) methods called from constructors
@@ -97,6 +100,51 @@ The following governs how the elements of a source file are organized:
 Note that private or protected methods called from method implementations should be placed immediately below the methods where they're used. In other words if there 3 interface method implementations with 3 private methods (one used from each), then the order of methods should include 1 interface and 1 private method in sequence, not 3 interface and then 3 private methods at the bottom.
 
 Above all, the organization of the code should feel _natural_.
+
+## Logging
+
+If you are writing a Java class, please include a LOGGER that is used adequately. As a user and developer, I would rather see too many log messages than not many.
+
+LOGGER objects should be all upper case, `final`, `private` and `static`.
+
+### Defining a Logger
+
+Define a LOGGER immediately under the class definition as follows:
+
+```
+public class AnswerServiceImpl extends EntryServiceImpl   
+        implements AnswerService {                        
+                                                          
+    /**                                                   
+     * Answer Service Logger.                             
+     */                                                   
+    private static final Logger LOGGER =                  
+            LogManager.getLogger(AnswerServiceImpl.class);
+
+```
+
+Lovely, isn't it?
+
+### Logger Usage
+
+As previously mentioned, it is better to log **too much** than **too little**. Using the correct LOG Level is key. You should choose between `ERROR, WARNING, DEBUG` and `INFO` as effectively as possible. 
+
+If you are logging an object, make use of `{}` within the log message - Try not use `+`. 
+See the examples below for reference:
+
+Good:
+
+```
+LOGGER.info("New Question {} was added successfully by User ID {}.", question, user.getId()); 
+```
+
+BAD:
+
+```
+LOGGER.info("New Question " + question + " was added successfully by User ID " + user.getId() + "."); 
+```
+
+It's longer and harder to read.
 
 ## Formatting
 
@@ -312,7 +360,14 @@ I like to use JUnit for Unit tests.
 
 ### Naming
 
-Each test class must end with a `Test` suffix.
+I like to follow the : 
+```shouldDoXandYSuccessfully()``` and ```shouldCallExceptionXWhenPerformingY()``` naming convention. Makes it easier to see what the tests are doing when run on the command line. For example, which of the following tests are easier to figure out what they do:
+
+```
+Ran the following 2 tests:
+1) shouldThrowQuestionDoesNotExistExceptionWhenRetrievingInvalidQuestion()
+2) questionTest()
+```
 
 ### Mocking
 
